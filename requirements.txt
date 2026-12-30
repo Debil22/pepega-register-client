@@ -1,3 +1,2 @@
-customtkinter
-httpx
-pyinstaller
+customtkinter==6.0.0
+httpx==0.29.0

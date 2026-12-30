@@ -7,4 +7,7 @@ dist/
 .env
 .DS_Store
 
+.ruff_cache/
+.pytest_cache/
+
 halloy_*.toml
