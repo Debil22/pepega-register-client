@@ -306,7 +306,7 @@ class TestFilesAndMeta(unittest.TestCase):
         ):
             self.assertEqual(default_halloy_dir(), Path("/xdg/halloy"))
         with mock.patch.object(core.sys, "platform", "linux"), mock.patch.dict(
-            os.environ, {"HOME": "/home/u"}, clear=True
+            os.environ, {"HOME": "/home/u", "USERPROFILE": "/home/u"}, clear=True
         ):
             self.assertEqual(default_halloy_dir(), Path("/home/u/.config/halloy"))
         with mock.patch.object(core.sys, "platform", "win32"), mock.patch.dict(
@@ -318,7 +318,7 @@ class TestFilesAndMeta(unittest.TestCase):
         ):
             self.assertIsNone(default_halloy_dir())
         with mock.patch.object(core.sys, "platform", "darwin"), mock.patch.dict(
-            os.environ, {"HOME": "/Users/u"}, clear=True
+            os.environ, {"HOME": "/Users/u", "USERPROFILE": "/Users/u"}, clear=True
         ):
             self.assertEqual(
                 default_halloy_dir(), Path("/Users/u/Library/Application Support/halloy")
